@@ -1,0 +1,18 @@
+# Site 100 % statique : servi par le CDN, aucune Netlify Function.
+[build]
+  command = "npx nuxi generate"
+  publish = ".output/public"
+
+# Proxy Deezer géré par le CDN de Netlify (pas de Function) :
+# l'API Deezer n'envoie pas d'en-têtes CORS, le navigateur ne peut pas l'appeler directement.
+[[redirects]]
+  from = "/api/deezer/*"
+  to = "https://api.deezer.com/:splat"
+  status = 200
+  force = true
+
+# Fallback SPA pour les routes dynamiques (album/:id, artist/:id, …)
+[[redirects]]
+  from = "/*"
+  to = "/200.html"
+  status = 200

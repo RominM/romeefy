@@ -2,6 +2,16 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-05-15',
   devtools: { enabled: true },
+  // Site 100 % statique (SPA) : aucune Function Netlify.
+  // Pour repasser en SSR : supprimer `ssr: false` et le bloc `nitro`, puis builder avec `nuxt build`.
+  ssr: false,
+  nitro: {
+    preset: 'static',
+    prerender: {
+      crawlLinks: true,
+      routes: ['/', '/artist', '/genre', '/parcourir', '/playlist', '/library', '/my-playlist', '/premium', '/search'],
+    },
+  },
   app: {
     head: {
       link: [

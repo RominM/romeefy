@@ -48,7 +48,7 @@ const fetchArtistFull = async (name: string) => {
   try {
     // 1️⃣ Rechercher l'artiste sur MusicBrainz
     const searchUrl = `https://musicbrainz.org/ws/2/artist/?query=artist:${encodeURIComponent(name)}&fmt=json`;
-    const searchRes = await fetch(searchUrl, { headers: { 'User-Agent': 'Beatly (rominmanogil.off@gmail.com)' } });
+    const searchRes = await fetch(searchUrl);
     if (!searchRes.ok) throw new Error(`MusicBrainz API error: ${searchRes.status}`);
     const searchData = await searchRes.json();
     const artist = searchData.artists?.[0];
@@ -59,7 +59,7 @@ const fetchArtistFull = async (name: string) => {
 
     // 2️⃣ Récupérer toutes les relations
     const detailsUrl = `https://musicbrainz.org/ws/2/artist/${artist.id}?inc=url-rels+artist-rels+tags+aliases+ratings&fmt=json`;
-    const detailsRes = await fetch(detailsUrl, { headers: { 'User-Agent': 'Beatly (rominmanogil.off@gmail.com)' } });
+    const detailsRes = await fetch(detailsUrl);
     const details = await detailsRes.json();
 
     const tags = details.tags?.map((t: any) => t.name) || [];
